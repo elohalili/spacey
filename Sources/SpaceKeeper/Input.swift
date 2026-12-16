@@ -1,5 +1,13 @@
 import AppKit
 
+/// Global speed knob: every fixed pause is multiplied by this (1 = original timing).
+enum Pace {
+    static var factor: Double = 1.0 / 3.0
+}
+
+/// Sleeps `micros` microseconds scaled by `Pace.factor`.
+@inline(__always) func pause(_ micros: UInt32) { usleep(UInt32(Double(micros) * Pace.factor)) }
+
 /// Synthetic mouse / keyboard events. Requires the Accessibility permission.
 enum Input {
     struct Hotkey { let keyCode: CGKeyCode; let flags: CGEventFlags; let enabled: Bool }
@@ -22,6 +30,17 @@ enum Input {
         return Hotkey(keyCode: defaultKey, flags: CGEventFlags(rawValue: defaultFlags), enabled: enabled)
     }
 
+    /// "Switch to Desktop n" shortcut (symbolic hotkey 117+n), only if the user has it enabled.
+    static func desktopHotkey(_ n: Int) -> Hotkey? {
+        guard (1...16).contains(n) else { return nil }
+        let all = UserDefaults(suiteName: "com.apple.symbolichotkeys")?
+            .dictionary(forKey: "AppleSymbolicHotKeys") as? [String: Any]
+        guard let entry = all?[String(117 + n)] as? [String: Any], (entry["enabled"] as? Bool) == true,
+              let params = (entry["value"] as? [String: Any])?["parameters"] as? [NSNumber], params.count == 3
+        else { return nil }
+        return Hotkey(keyCode: CGKeyCode(params[1].intValue), flags: CGEventFlags(rawValue: params[2].uint64Value), enabled: true)
+    }
+
     private static let source = CGEventSource(stateID: .hidSystemState)
 
     static func press(_ hk: Hotkey) {
@@ -30,7 +49,7 @@ enum Input {
         down?.flags = hk.flags
         up?.flags = hk.flags
         down?.post(tap: .cghidEventTap)
-        usleep(20_000)
+        pause(20_000)
         up?.post(tap: .cghidEventTap)
         releaseModifiers()
     }
@@ -45,12 +64,10 @@ enum Input {
 
     /// Moves the cursor in small steps, like a real hand, so apps update their hover state.
     static func hover(to p: CGPoint) {
-        for i in 0..<6 {
-            mouse(.mouseMoved, at: CGPoint(x: p.x - CGFloat(30 - i * 5), y: p.y + CGFloat(20 - i * 4)))
-            usleep(30_000)
-        }
+        mouse(.mouseMoved, at: CGPoint(x: p.x - 12, y: p.y + 8))
+        pause(20_000)
         mouse(.mouseMoved, at: p)
-        usleep(250_000)
+        pause(120_000)
     }
 
     static func mouse(_ type: CGEventType, at p: CGPoint, window: CGWindowID? = nil) {
