@@ -60,8 +60,22 @@ if let cmd = args.first {
     case "rescue":
         print("rescued \(Restorer(scanner: scanner).rescueOffscreen())")
         exit(0)
+    case "render-icon":
+        // render-icon <out.iconset>: writes the app icon PNGs (used by scripts/build-app.sh)
+        guard args.count >= 2 else { print("usage: render-icon <dir.iconset>"); exit(1) }
+        exit(AppIcon.writeIconset(to: URL(fileURLWithPath: Array(args)[1])) ? 0 : 1)
+    case "render-preview":
+        // render-preview <dir>: icon + monochrome glyph previews at 512px
+        guard args.count >= 2 else { exit(1) }
+        let dir = URL(fileURLWithPath: Array(args)[1])
+        _ = AppIcon.writePNG(AppIcon.render(size: 512)!, to: dir.appendingPathComponent("icon.png"))
+        _ = AppIcon.writePNG(AppIcon.renderGlyph(size: 512)!, to: dir.appendingPathComponent("glyph.png"))
+        _ = AppIcon.writePNG(AppIcon.renderGlyph(size: 44)!, to: dir.appendingPathComponent("glyph44.png"))
+        exit(0)
+    case "demo":
+        break   // menu bar app that only plays the feedback animations
     case "-h", "--help", "help":
-        print("usage: Spacey [dump|scan|save|plan|restore|rescue]   (no args: menu bar app)")
+        print("usage: Spacey [dump|scan|save|plan|restore|rescue|demo]   (no args: menu bar app)")
         exit(0)
     default:
         break // Finder/launchd may pass -psn_... etc.
@@ -95,10 +109,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ n: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        statusItem.length = 26
         icon = StatusIcon(button: statusItem.button)
+        DispatchQueue.global(qos: .utility).async { _ = CosmicSound.success; _ = CosmicSound.failure }
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
+        if CommandLine.arguments.dropFirst().first == "demo" { runDemo(); return }
 
         let trusted = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
         Log.info("launch: trusted=\(trusted) boot=\(System.bootTime) uptime=\(Int(-System.bootTime.timeIntervalSinceNow))s")
@@ -155,6 +172,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     @objc private func willSleep() { if autoSave { autosave(sync: true) } }
 
+    // MARK: Demo
+
+    /// `Spacey demo`: plays the working → success and working → failure feedback without touching any window.
+    private func runDemo() {
+        func cycle(ok: Bool, at t: TimeInterval) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + t) { [self] in
+                icon.working()
+                hud.show(title: "Restoring your Spaces…", subtitle: "Hands off the mouse and keyboard until the stars settle.")
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + t + 5) { [self] in
+                hud.finish(success: ok, title: ok ? "Every window is back in orbit" : "Some windows drifted off course",
+                           subtitle: ok ? "12 moved · 3 already in place. You can use the mouse again."
+                                        : "2 windows not moved. See the log for details.")
+                icon.finish(success: ok) { CosmicSound.play(ok ? CosmicSound.success : CosmicSound.failure) }
+            }
+        }
+        cycle(ok: true, at: 1)
+        cycle(ok: false, at: 16)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 31) { NSApp.terminate(nil) }
+    }
+
     // MARK: Restore
 
     /// Waits for apps to reopen their windows, then restores the pre-boot layout.
@@ -189,7 +227,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let job = { [self] in
             ui { [self] in
                 icon.working()
-                hud.show("Restoring windows — don't touch the mouse or keyboard…")
+                hud.show(title: "Restoring your Spaces…", subtitle: "Hands off the mouse and keyboard until the stars settle.")
             }
             usleep(500_000)   // half a second to let go of the mouse
             setStatus("Restoring…")
@@ -197,19 +235,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             setStatus("Restored \(Self.time(Date())) — \(report.description)")
             ui { [self] in
                 let ok = report.failed == 0 && !restorer.cancelled
+                let title: String, subtitle: String
                 if ok {
-                    hud.update("Done — \(report.moved) moved, \(report.alreadyOK) already in place. You can use the mouse again.",
-                               symbol: "hand.thumbsup.fill", tint: .systemGreen)
-                    NSSound(named: "Glass")?.play()
-                    icon.celebrate()
+                    title = "Every window is back in orbit"
+                    subtitle = "\(report.moved) moved · \(report.alreadyOK) already in place. You can use the mouse again."
+                } else if restorer.cancelled {
+                    title = "Restore cancelled"
+                    subtitle = "Windows stay where they are now."
                 } else {
-                    hud.update(restorer.cancelled ? "Restore cancelled." :
-                               "Done with problems — \(report.failed) window(s) not moved. See the log.",
-                               symbol: "exclamationmark.triangle.fill", tint: .systemOrange)
-                    NSSound(named: "Basso")?.play()
-                    icon.celebrate("exclamationmark.triangle.fill", hold: 8)
+                    title = "Some windows drifted off course"
+                    subtitle = "\(report.failed) window\(report.failed == 1 ? "" : "s") not moved. See the log for details."
                 }
-                hud.dismiss(after: 3)
+                hud.finish(success: ok, title: title, subtitle: subtitle)
+                icon.finish(success: ok) { CosmicSound.play(ok ? CosmicSound.success : CosmicSound.failure) }
                 busy = false
                 then?()
             }
@@ -222,16 +260,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         let st = NSMenuItem(title: status, action: nil, keyEquivalent: "")
+        st.image = NSImage(systemSymbolName: busy ? "hurricane" : "sparkle", accessibilityDescription: nil)
         st.isEnabled = false
         menu.addItem(st)
         if !AXIsProcessTrusted() {
-            menu.addItem(item("⚠️ Grant Accessibility permission…", #selector(openAccessibility)))
+            menu.addItem(item("Grant Accessibility permission…", #selector(openAccessibility), symbol: "exclamationmark.triangle"))
         }
         menu.addItem(.separator())
-        menu.addItem(item("Save layout now", #selector(saveNow), "s"))
-        menu.addItem(item(busy ? "Cancel restore" : "Restore latest layout", busy ? #selector(cancel) : #selector(restoreLatest), "r"))
+        menu.addItem(item("Save layout now", #selector(saveNow), "s", symbol: "moon.stars"))
+        menu.addItem(item(busy ? "Cancel restore" : "Restore latest layout", busy ? #selector(cancel) : #selector(restoreLatest), "r",
+                          symbol: busy ? "xmark.circle" : "sparkles"))
 
         let history = NSMenuItem(title: "Restore from…", action: nil, keyEquivalent: "")
+        history.image = NSImage(systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: nil)
         let sub = NSMenu()
         for (_, snap) in SnapshotStore.all().prefix(15) {
             let it = item("\(Self.dateTime(snap.date))\(snap.manual ? " ★" : "") — \(snap.summary)", #selector(restoreSpecific(_:)))
@@ -241,7 +282,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         history.submenu = sub
         history.isEnabled = !busy
         menu.addItem(history)
-        menu.addItem(item("Rescue off-screen windows", #selector(rescue)))
+        menu.addItem(item("Rescue off-screen windows", #selector(rescue), symbol: "scope"))
         menu.addItem(.separator())
 
         let asv = item("Auto-save every 30 s", #selector(toggleAutoSave))
@@ -257,14 +298,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         li.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(li)
         menu.addItem(.separator())
-        menu.addItem(item("Open snapshots folder", #selector(openSnapshots)))
-        menu.addItem(item("Open log", #selector(openLog)))
-        menu.addItem(item("Quit Spacey", #selector(quit), "q"))
+        menu.addItem(item("Open snapshots folder", #selector(openSnapshots), symbol: "folder"))
+        menu.addItem(item("Open log", #selector(openLog), symbol: "doc.text.magnifyingglass"))
+        menu.addItem(item("Quit Spacey", #selector(quit), "q", symbol: "power"))
     }
 
-    private func item(_ title: String, _ sel: Selector, _ key: String = "") -> NSMenuItem {
+    private func item(_ title: String, _ sel: Selector, _ key: String = "", symbol: String? = nil) -> NSMenuItem {
         let i = NSMenuItem(title: title, action: sel, keyEquivalent: key)
         i.target = self
+        if let symbol { i.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil) }
         return i
     }
 
