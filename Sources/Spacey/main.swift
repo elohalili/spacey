@@ -108,6 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationDidFinishLaunching(_ n: Notification) {
+        Migration.run()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.length = 26
         icon = StatusIcon(button: statusItem.button)
@@ -210,6 +211,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 lastCount = count
                 if count == snap.windows.count || (stable >= 4 && Date().timeIntervalSince(start) > 20) { break }
             }
+            guard AXIsProcessTrusted() else {
+                Log.info("auto-restore: skipped, Accessibility not granted")
+                DispatchQueue.main.async { [self] in busy = false; startAutosave() }
+                return
+            }
             Log.info("auto-restore: starting after \(Int(Date().timeIntervalSince(start)))s, \(lastCount)/\(snap.windows.count) windows present")
             performRestore(snap) { [self] in startAutosave() }
         }
@@ -217,6 +223,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func runRestore(_ snap: Snapshot) {
         guard !busy else { return }
+        // Without Accessibility every move fails, and Spacey would learn wrong per-app facts from it.
+        guard AXIsProcessTrusted() else {
+            setStatus("Grant Accessibility permission to restore")
+            openAccessibility()
+            return
+        }
         busy = true
         performRestore(snap)
     }

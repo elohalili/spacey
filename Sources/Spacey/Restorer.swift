@@ -9,8 +9,21 @@ enum AppMemory {
     static func setGrabIndex(_ b: String, _ i: Int?) { ud.set(i, forKey: key("grab", b)) }
     static func needsFocus(_ b: String) -> Bool { ud.object(forKey: key("focus", b)) as? Bool ?? true }
     static func setNeedsFocus(_ b: String, _ v: Bool) { ud.set(v, forKey: key("focus", b)) }
+    /// Whether the app accepts being moved to another display through Accessibility (no mouse).
+    /// nil = unknown, try it. Only `axStrikes` misses in a row turn it off, so one hiccup
+    /// (a busy app, a slow display) can't push an app onto the slower drag path for good.
+    static let axStrikes = 2
     static func axMove(_ b: String) -> Bool? { ud.object(forKey: key("ax", b)) as? Bool }
-    static func setAXMove(_ b: String, _ v: Bool) { ud.set(v, forKey: key("ax", b)) }
+    static func setAXMove(_ b: String, _ v: Bool) {
+        if v {
+            ud.set(true, forKey: key("ax", b))
+            ud.removeObject(forKey: key("axfail", b))
+        } else {
+            let fails = ud.integer(forKey: key("axfail", b)) + 1
+            ud.set(fails, forKey: key("axfail", b))
+            if fails >= axStrikes { ud.set(false, forKey: key("ax", b)) } else { ud.removeObject(forKey: key("ax", b)) }
+        }
+    }
 }
 
 /// Matches saved windows to live ones and puts each back on its display, Space and frame.
@@ -344,8 +357,8 @@ final class Restorer {
             AX.setFrame(w.element, dest)
             pause(150_000)
             let landed = currentSpaces(w.wid) == [targetSpace] && (WS.bounds(w.wid).map { target.bounds.intersects($0) } ?? false)
-            if AppMemory.axMove(w.bundleID) == nil { Log.info("    learned AX move for \(w.appName): \(landed)") }
             AppMemory.setAXMove(w.bundleID, landed)
+            Log.info("    AX move for \(w.appName): \(landed ? "ok" : "missed") -> \(AppMemory.axMove(w.bundleID).map { "\($0)" } ?? "will retry")")
             if landed { used += 1; lastCarryUsedAX = true; return true }
             AX.setFrame(w.element, frame)   // undo whatever half-move happened
             pause(100_000)
