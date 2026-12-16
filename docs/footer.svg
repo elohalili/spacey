@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="160" viewBox="0 0 1280 160" role="img" aria-label="Made with spite and AI">
+  <style>
+    .tw { animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity: .15 } 50% { opacity: .95 } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .spin { animation: spin 30s linear infinite; transform-origin: 640.0px 70px; }
+    @keyframes spin { to { transform: rotate(360deg) } }
+    .t { font: 600 17px -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 3px; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141238"/><stop offset=".5" stop-color="#070A1F"/><stop offset="1" stop-color="#2B1D63"/>
+    </linearGradient>
+    <linearGradient id="armFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#D9CCFF"/><stop offset="1" stop-color="#7FD3FF"/>
+    </linearGradient>
+    <radialGradient id="neb"><stop offset="0" stop-color="#9B5CFF" stop-opacity=".5"/><stop offset="1" stop-color="#9B5CFF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <clipPath id="c"><rect width="1280" height="160" rx="24"/></clipPath>
+  <g clip-path="url(#c)">
+  <rect width="1280" height="160" fill="url(#bg)"/>
+  <ellipse cx="640.0" cy="70" rx="300" ry="140" fill="url(#neb)"/>
+  <circle class="tw" style="animation-duration:4.6s;animation-delay:-3.4s" cx="1222.1" cy="133.4" r="0.81" fill="#fff" opacity="0.33"/>
+    <circle cx="1267.5" cy="34.9" r="1.50" fill="#fff" opacity="0.64"/>
+    <circle cx="416.3" cy="88.9" r="1.33" fill="#fff" opacity="0.75"/>
+    <circle class="tw" style="animation-duration:5.9s;animation-delay:-2.5s" cx="14.1" cy="130.3" r="0.99" fill="#fff" opacity="0.37"/>
+    <circle cx="634.6" cy="119.5" r="0.53" fill="#fff" opacity="0.80"/>
+    <circle cx="367.5" cy="115.6" r="1.42" fill="#fff" opacity="0.73"/>
+    <circle class="tw" style="animation-duration:3.0s;animation-delay:-4.1s" cx="1192.5" cy="33.1" r="0.83" fill="#fff" opacity="0.68"/>
+    <circle cx="1088.1" cy="34.9" r="1.30" fill="#fff" opacity="0.77"/>
+    <circle cx="83.5" cy="125.3" r="0.72" fill="#fff" opacity="0.30"/>
+    <circle class="tw" style="animation-duration:4.4s;animation-delay:-3.8s" cx="846.4" cy="153.1" r="0.86" fill="#fff" opacity="0.27"/>
+    <circle cx="461.8" cy="2.6" r="0.84" fill="#fff" opacity="0.56"/>
+    <circle cx="1246.4" cy="29.0" r="0.48" fill="#fff" opacity="0.61"/>
+    <circle class="tw" style="animation-duration:6.5s;animation-delay:-2.2s" cx="1203.2" cy="151.5" r="0.52" fill="#fff" opacity="0.77"/>
+    <circle cx="417.6" cy="127.7" r="0.59" fill="#fff" opacity="0.32"/>
+    <circle cx="281.1" cy="150.4" r="0.81" fill="#fff" opacity="0.38"/>
+    <circle class="tw" style="animation-duration:4.9s;animation-delay:-1.7s" cx="802.3" cy="50.2" r="1.34" fill="#fff" opacity="0.65"/>
+    <circle cx="1065.9" cy="157.0" r="0.75" fill="#fff" opacity="0.36"/>
+    <circle cx="622.9" cy="106.7" r="0.91" fill="#fff" opacity="0.51"/>
+    <circle class="tw" style="animation-duration:3.8s;animation-delay:-1.3s" cx="805.5" cy="6.7" r="1.03" fill="#fff" opacity="0.60"/>
+    <circle cx="664.5" cy="138.0" r="1.54" fill="#fff" opacity="0.49"/>
+    <circle cx="37.5" cy="77.2" r="0.77" fill="#fff" opacity="0.46"/>
+    <circle class="tw" style="animation-duration:5.4s;animation-delay:-0.2s" cx="354.8" cy="88.5" r="1.60" fill="#fff" opacity="0.38"/>
+    <circle cx="335.7" cy="129.7" r="0.97" fill="#fff" opacity="0.35"/>
+    <circle cx="716.9" cy="92.7" r="0.42" fill="#fff" opacity="0.58"/>
+    <circle class="tw" style="animation-duration:2.8s;animation-delay:-0.4s" cx="603.7" cy="150.0" r="1.16" fill="#fff" opacity="0.63"/>
+    <circle cx="990.0" cy="100.3" r="1.05" fill="#fff" opacity="0.55"/>
+    <circle cx="295.2" cy="28.7" r="1.20" fill="#fff" opacity="0.52"/>
+    <circle class="tw" style="animation-duration:6.2s;animation-delay:-1.6s" cx="922.4" cy="16.8" r="1.05" fill="#fff" opacity="0.66"/>
+    <circle cx="635.1" cy="59.6" r="1.42" fill="#fff" opacity="0.38"/>
+    <circle cx="262.1" cy="105.8" r="1.44" fill="#fff" opacity="0.79"/>
+    <circle class="tw" style="animation-duration:3.7s;animation-delay:-2.3s" cx="520.7" cy="61.9" r="1.16" fill="#fff" opacity="0.77"/>
+    <circle cx="57.6" cy="66.2" r="1.40" fill="#fff" opacity="0.29"/>
+    <circle cx="801.0" cy="69.8" r="1.43" fill="#fff" opacity="0.56"/>
+    <circle class="tw" style="animation-duration:5.2s;animation-delay:-3.7s" cx="737.6" cy="68.1" r="0.79" fill="#fff" opacity="0.35"/>
+    <circle cx="953.6" cy="105.9" r="0.55" fill="#fff" opacity="0.84"/>
+    <circle cx="580.7" cy="93.2" r="1.48" fill="#fff" opacity="0.80"/>
+    <circle class="tw" style="animation-duration:6.0s;animation-delay:-1.3s" cx="861.6" cy="110.6" r="0.72" fill="#fff" opacity="0.53"/>
+    <circle cx="326.2" cy="15.3" r="0.45" fill="#fff" opacity="0.58"/>
+    <circle cx="599.8" cy="104.5" r="1.52" fill="#fff" opacity="0.43"/>
+    <circle class="tw" style="animation-duration:3.2s;animation-delay:-1.8s" cx="416.9" cy="80.0" r="1.04" fill="#fff" opacity="0.37"/>
+    <circle cx="772.4" cy="152.9" r="1.06" fill="#fff" opacity="0.75"/>
+    <circle cx="220.6" cy="131.3" r="0.92" fill="#fff" opacity="0.69"/>
+    <circle class="tw" style="animation-duration:4.8s;animation-delay:-1.3s" cx="441.8" cy="48.5" r="1.31" fill="#fff" opacity="0.37"/>
+    <circle cx="20.9" cy="61.3" r="0.63" fill="#fff" opacity="0.58"/>
+    <circle cx="577.4" cy="62.4" r="1.38" fill="#fff" opacity="0.31"/>
+    <circle class="tw" style="animation-duration:3.9s;animation-delay:-0.1s" cx="471.5" cy="50.0" r="1.09" fill="#fff" opacity="0.31"/>
+    <circle cx="1005.7" cy="113.2" r="1.00" fill="#fff" opacity="0.30"/>
+    <circle cx="1185.6" cy="155.0" r="0.53" fill="#fff" opacity="0.47"/>
+    <circle class="tw" style="animation-duration:2.6s;animation-delay:-2.4s" cx="473.0" cy="29.0" r="0.91" fill="#fff" opacity="0.29"/>
+    <circle cx="248.1" cy="37.5" r="1.24" fill="#fff" opacity="0.34"/>
+    <circle cx="240.3" cy="123.9" r="1.43" fill="#fff" opacity="0.38"/>
+    <circle class="tw" style="animation-duration:2.6s;animation-delay:-1.4s" cx="912.7" cy="28.2" r="0.44" fill="#fff" opacity="0.69"/>
+    <circle cx="94.9" cy="88.5" r="1.49" fill="#fff" opacity="0.77"/>
+    <circle cx="920.5" cy="3.4" r="0.95" fill="#fff" opacity="0.37"/>
+    <circle class="tw" style="animation-duration:5.1s;animation-delay:-0.5s" cx="863.9" cy="149.6" r="1.24" fill="#fff" opacity="0.85"/>
+    <circle cx="725.2" cy="66.9" r="1.19" fill="#fff" opacity="0.70"/>
+    <circle cx="1249.8" cy="9.8" r="1.04" fill="#fff" opacity="0.60"/>
+    <circle class="tw" style="animation-duration:5.2s;animation-delay:-2.7s" cx="1212.1" cy="116.0" r="1.36" fill="#fff" opacity="0.64"/>
+    <circle cx="625.1" cy="98.5" r="0.74" fill="#fff" opacity="0.75"/>
+    <circle cx="59.7" cy="157.3" r="0.51" fill="#fff" opacity="0.37"/>
+    <circle class="tw" style="animation-duration:3.5s;animation-delay:-1.6s" cx="1112.2" cy="102.2" r="1.24" fill="#fff" opacity="0.38"/>
+    <circle cx="1082.2" cy="6.4" r="0.45" fill="#fff" opacity="0.63"/>
+    <circle cx="631.8" cy="113.8" r="1.37" fill="#fff" opacity="0.54"/>
+    <circle class="tw" style="animation-duration:3.2s;animation-delay:-2.1s" cx="772.0" cy="72.0" r="1.02" fill="#fff" opacity="0.69"/>
+    <circle cx="1026.2" cy="36.9" r="1.19" fill="#fff" opacity="0.46"/>
+    <circle cx="534.8" cy="125.0" r="1.49" fill="#fff" opacity="0.77"/>
+    <circle class="tw" style="animation-duration:2.6s;animation-delay:-0.2s" cx="354.6" cy="4.9" r="0.75" fill="#fff" opacity="0.33"/>
+    <circle cx="865.8" cy="151.0" r="1.00" fill="#fff" opacity="0.37"/>
+    <circle cx="927.9" cy="50.1" r="1.42" fill="#fff" opacity="0.33"/>
+    <circle class="tw" style="animation-duration:6.3s;animation-delay:-0.3s" cx="678.4" cy="63.7" r="0.60" fill="#fff" opacity="0.78"/>
+  </g>
+  <g class="spin"><path d="M635.49,70.00A4.51,4.51 0 1,0 644.51,70.00A4.51,4.51 0 1,0 635.49,70.00ZM651.64,65.75L653.96,64.29L654.78,63.28L655.30,62.33L655.63,61.40L655.84,60.48L655.92,59.57L655.92,58.69L655.82,57.82L655.65,56.97L655.40,56.14L655.08,55.35L654.69,54.59L654.25,53.86L653.76,53.15L653.23,52.47L652.67,51.80L652.08,51.16L651.45,50.54L650.79,49.94L650.10,49.37L649.38,48.83L648.63,48.31L647.85,47.83L647.05,47.38L646.22,46.97L645.37,46.59L644.50,46.25L643.61,45.94L642.70,45.67L641.78,45.44L640.84,45.25L639.90,45.10L638.94,44.99L637.97,44.92L637.00,44.90L636.02,44.91L635.04,44.97L634.06,45.07L633.08,45.21L632.10,45.39L631.13,45.61L630.17,45.88L629.21,46.18L628.26,46.52L627.33,46.91L626.41,47.33L625.50,47.79L624.61,48.29L623.74,48.83L622.88,49.40L622.05,50.00L621.24,50.64L620.45,51.31L619.68,52.02L618.94,52.75L618.22,53.52L617.53,54.31L616.87,55.13L616.24,55.98L615.63,56.85L615.05,57.75L614.50,58.67L613.98,59.61L613.47,60.57L613.47,60.57L614.24,59.72L615.06,58.92L615.91,58.17L616.79,57.48L617.68,56.83L618.59,56.24L619.51,55.70L620.45,55.20L621.39,54.76L622.33,54.37L623.28,54.02L624.23,53.73L625.17,53.48L626.11,53.28L627.04,53.12L627.96,53.01L628.86,52.94L629.75,52.91L630.63,52.93L631.49,52.98L632.33,53.06L633.15,53.18L633.94,53.34L634.71,53.52L635.46,53.74L636.18,53.98L636.88,54.25L637.55,54.54L638.19,54.85L638.80,55.19L639.39,55.54L639.94,55.91L640.47,56.29L640.97,56.68L641.43,57.09L641.88,57.50L642.29,57.92L642.67,58.35L643.03,58.78L643.36,59.21L643.67,59.64L643.95,60.08L644.20,60.51L644.44,60.94L644.64,61.36L644.83,61.78L645.00,62.20L645.15,62.61L645.28,63.01L645.39,63.40L645.49,63.78L645.58,64.15L645.68,64.48L645.80,64.78L645.93,65.06L646.10,65.30L646.30,65.52L646.54,65.72L646.84,65.89L647.21,66.03L647.69,66.14L648.31,66.22L649.22,66.23L651.64,65.75ZM630.50,62.04L628.07,60.76L626.79,60.56L625.71,60.59L624.73,60.76L623.84,61.05L623.01,61.42L622.24,61.87L621.54,62.39L620.89,62.97L620.30,63.59L619.77,64.27L619.30,64.98L618.90,65.73L618.53,66.51L618.20,67.31L617.90,68.12L617.64,68.96L617.42,69.82L617.23,70.69L617.08,71.57L616.97,72.47L616.91,73.37L616.88,74.29L616.89,75.21L616.95,76.13L617.04,77.05L617.18,77.98L617.36,78.90L617.58,79.82L617.84,80.74L618.15,81.64L618.49,82.54L618.87,83.42L619.30,84.30L619.76,85.15L620.26,85.99L620.80,86.81L621.38,87.61L621.99,88.39L622.63,89.14L623.31,89.87L624.02,90.58L624.77,91.25L625.54,91.90L626.34,92.52L627.16,93.11L628.02,93.66L628.89,94.18L629.79,94.67L630.72,95.13L631.66,95.55L632.62,95.93L633.59,96.28L634.59,96.59L635.60,96.86L636.62,97.10L637.65,97.30L638.69,97.46L639.74,97.59L640.80,97.68L641.87,97.73L642.94,97.75L644.01,97.73L645.10,97.69L645.10,97.69L643.97,97.45L642.87,97.14L641.80,96.77L640.76,96.36L639.76,95.91L638.79,95.42L637.85,94.89L636.96,94.33L636.11,93.74L635.30,93.11L634.52,92.47L633.80,91.79L633.11,91.10L632.47,90.39L631.87,89.66L631.31,88.92L630.80,88.17L630.33,87.42L629.90,86.65L629.51,85.88L629.17,85.11L628.86,84.34L628.60,83.58L628.37,82.82L628.19,82.06L628.03,81.32L627.92,80.58L627.84,79.85L627.79,79.14L627.77,78.45L627.78,77.76L627.82,77.10L627.89,76.45L627.98,75.82L628.10,75.21L628.24,74.63L628.39,74.06L628.57,73.51L628.77,72.99L628.97,72.48L629.20,72.00L629.43,71.54L629.68,71.11L629.94,70.69L630.20,70.30L630.47,69.92L630.74,69.57L631.02,69.24L631.30,68.93L631.59,68.63L631.87,68.36L632.14,68.10L632.38,67.84L632.58,67.59L632.75,67.33L632.88,67.07L632.97,66.78L633.02,66.48L633.02,66.13L632.95,65.74L632.82,65.27L632.57,64.69L632.13,63.90L630.50,62.04ZM637.86,82.20L637.96,84.95L638.43,86.16L639.00,87.08L639.63,87.84L640.33,88.47L641.07,89.00L641.84,89.44L642.64,89.79L643.46,90.07L644.30,90.26L645.15,90.38L646.00,90.43L646.86,90.41L647.71,90.34L648.57,90.23L649.42,90.07L650.28,89.88L651.13,89.65L651.98,89.37L652.82,89.06L653.65,88.71L654.47,88.31L655.27,87.88L656.06,87.41L656.84,86.90L657.59,86.36L658.32,85.77L659.03,85.16L659.72,84.51L660.38,83.82L661.01,83.10L661.61,82.36L662.19,81.58L662.73,80.78L663.24,79.95L663.72,79.10L664.16,78.22L664.56,77.32L664.93,76.40L665.26,75.47L665.55,74.51L665.81,73.55L666.02,72.57L666.20,71.57L666.33,70.57L666.43,69.56L666.48,68.55L666.50,67.53L666.47,66.50L666.40,65.48L666.30,64.45L666.15,63.43L665.96,62.41L665.73,61.39L665.47,60.38L665.16,59.38L664.82,58.39L664.44,57.40L664.02,56.43L663.57,55.47L663.08,54.52L662.56,53.58L662.01,52.66L661.44,51.74L661.44,51.74L661.78,52.84L662.06,53.94L662.29,55.05L662.45,56.16L662.56,57.25L662.62,58.34L662.63,59.41L662.59,60.47L662.50,61.50L662.37,62.52L662.19,63.51L661.98,64.48L661.72,65.42L661.43,66.33L661.10,67.21L660.73,68.06L660.34,68.88L659.92,69.67L659.47,70.42L659.00,71.14L658.51,71.82L657.99,72.47L657.46,73.08L656.91,73.66L656.35,74.20L655.78,74.70L655.20,75.17L654.62,75.61L654.02,76.00L653.43,76.37L652.83,76.70L652.24,77.00L651.64,77.26L651.05,77.50L650.47,77.70L649.89,77.87L649.32,78.02L648.76,78.14L648.20,78.24L647.66,78.31L647.14,78.35L646.62,78.38L646.12,78.39L645.63,78.37L645.16,78.34L644.70,78.29L644.26,78.23L643.83,78.16L643.42,78.07L643.02,77.97L642.64,77.86L642.28,77.76L641.94,77.68L641.62,77.63L641.31,77.61L641.02,77.63L640.73,77.69L640.44,77.81L640.14,77.98L639.83,78.23L639.49,78.59L639.12,79.09L638.66,79.87L637.86,82.20Z" fill="url(#armFill)"/></g>
+  <text x="640.0" y="142" text-anchor="middle" class="t" fill="#D9CCFF" fill-opacity=".8">MADE WITH SPITE · BUILT BY AI · BLAME ACCORDINGLY</text>
+</svg>

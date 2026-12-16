@@ -1,20 +1,34 @@
-# Spacey
+<div align="center">
 
-> **Because Apple Wouldn't!**
+<img src="docs/hero.svg" alt="Spacey: Because Apple Wouldn't!" width="100%">
 
-Are you also tired of your Mac rearranging the damn windows and Spaces?
-Fear no more, we have the Solution!
+<br>
 
+<a href="#how-to-install"><img src="https://img.shields.io/badge/macOS-13%2B-B48CFF?style=for-the-badge&logo=apple&logoColor=white&labelColor=2B1D63" alt="macOS 13+"></a>
+<img src="https://img.shields.io/badge/Swift-native-7FD3FF?style=for-the-badge&logo=swift&logoColor=white&labelColor=2B1D63" alt="Swift">
+<img src="https://img.shields.io/badge/SIP-stays%20on-7CFFC4?style=for-the-badge&labelColor=2B1D63" alt="SIP stays on">
+<img src="https://img.shields.io/badge/restore-~4%20s-FFC46B?style=for-the-badge&labelColor=2B1D63" alt="Restore in about 4 s">
+<a href="https://github.com/elohalili/spacey/stargazers"><img src="https://img.shields.io/github/stars/elohalili/spacey?style=for-the-badge&logo=github&color=D9CCFF&labelColor=2B1D63" alt="Stars"></a>
+
+### Are you also tired of your Mac rearranging the damn windows and Spaces?
+
+Fear no more, we have the Solution!<br>
 **Spacey, 'cause Apple wouldn't!**
 
-Place your windows and Spaces, hit **Save** and you're done.
-Placement is fucked? Press **Restore** and voilà!
+Place your windows and Spaces, hit **Save** and you're done.<br>
+Placement is fucked? Press **Restore** and voilà! 🪐
 
-So many years and Apple couldn't fix this, so we had to enslave AI to make it for us.
-If it works like shit, blame it on AI, not on me!
-And if you think you could do better, make your own. Just give me a ⭐ and fucking fork it.
+<sub>So many years and Apple couldn't fix this, so we had to enslave AI to make it for us.<br>
+If it works like shit, blame it on AI, not on me!<br>
+And if you think you could do better, make your own. Just give me a ⭐ and fucking fork it.</sub>
 
----
+<br>
+
+[**Install**](#how-to-install) · [**How it works**](#how-does-it-work-you-dont-care-but-here) · [**Benchmarks**](#is-it-fast-bragging-section) · [**Dark magic**](#moving-windows-between-spaces-aka-the-dark-magic) · [**CLI**](#cli-for-when-it-breaks-and-it-will)
+
+</div>
+
+<img src="docs/divider.svg" alt="" width="100%">
 
 ## What does it do?
 Menu bar app. Remembers which **display + Space + frame** every window lives on and shoves them back after a reboot. Works with SIP enabled, because no, you shouldn't have to disable SIP to keep your windows where you left them.
@@ -100,3 +114,9 @@ Log: `~/Library/Logs/Spacey.log`. Paste it to your AI, not to me.
 
 ## Contributing
 Think you can do better? Prove it. ⭐ it, fork it, PR it.
+
+<img src="docs/divider.svg" alt="" width="100%">
+
+<div align="center">
+<img src="docs/footer.svg" alt="Made with spite. Built by AI. Blame accordingly." width="100%">
+</div>
