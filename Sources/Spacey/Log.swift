@@ -4,10 +4,10 @@ enum Log {
     static let url: URL = {
         let dir = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("SpaceKeeper.log")
+        return dir.appendingPathComponent("Spacey.log")
     }()
 
-    private static let queue = DispatchQueue(label: "spacekeeper.log")
+    private static let queue = DispatchQueue(label: "spacey.log")
     private static let fmt: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd HH:mm:ss.SSS"

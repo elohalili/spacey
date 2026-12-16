@@ -84,7 +84,7 @@ final class StatusIcon {
     }
 
     private func image(_ symbol: String, size: CGFloat = 15) -> NSImage? {
-        let img = NSImage(systemSymbolName: symbol, accessibilityDescription: "SpaceKeeper")?
+        let img = NSImage(systemSymbolName: symbol, accessibilityDescription: "Spacey")?
             .withSymbolConfiguration(.init(pointSize: size, weight: .regular))
         img?.isTemplate = true
         return img

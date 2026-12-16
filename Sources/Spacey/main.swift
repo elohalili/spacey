@@ -61,7 +61,7 @@ if let cmd = args.first {
         print("rescued \(Restorer(scanner: scanner).rescueOffscreen())")
         exit(0)
     case "-h", "--help", "help":
-        print("usage: SpaceKeeper [dump|scan|save|plan|restore|rescue]   (no args: menu bar app)")
+        print("usage: Spacey [dump|scan|save|plan|restore|rescue]   (no args: menu bar app)")
         exit(0)
     default:
         break // Finder/launchd may pass -psn_... etc.
@@ -73,7 +73,7 @@ if let cmd = args.first {
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let scanner = WindowScanner()
     private lazy var restorer = Restorer(scanner: scanner)
-    private let work = DispatchQueue(label: "spacekeeper.work")   // all scans/moves run here, serially
+    private let work = DispatchQueue(label: "spacey.work")   // all scans/moves run here, serially
     private var statusItem: NSStatusItem!
     private var icon: StatusIcon!
     private let hud = RestoreHUD()
@@ -259,7 +259,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(item("Open snapshots folder", #selector(openSnapshots)))
         menu.addItem(item("Open log", #selector(openLog)))
-        menu.addItem(item("Quit SpaceKeeper", #selector(quit), "q"))
+        menu.addItem(item("Quit Spacey", #selector(quit), "q"))
     }
 
     private func item(_ title: String, _ sel: Selector, _ key: String = "") -> NSMenuItem {

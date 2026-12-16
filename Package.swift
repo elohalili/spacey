@@ -2,14 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "SpaceKeeper",
+    name: "Spacey",
     platforms: [.macOS(.v13)],
     targets: [
         .target(name: "CPrivate", path: "Sources/CPrivate"),
         .executableTarget(
-            name: "SpaceKeeper",
+            name: "Spacey",
             dependencies: ["CPrivate"],
-            path: "Sources/SpaceKeeper",
+            path: "Sources/Spacey",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("ApplicationServices"),

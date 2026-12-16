@@ -1,9 +1,9 @@
-# SpaceKeeper
+# Spacey
 
 Menu bar app that remembers which **display + Space + frame** every window lives on and puts them back after a reboot. Works with SIP enabled.
 
 ## How it works
-- **Snapshot** with *Save layout now* (default) → `~/Library/Application Support/SpaceKeeper/snapshots/`. Optional *Auto-save* toggle: every 30 s, on Space change, sleep and shutdown.
+- **Snapshot** with *Save layout now* (default) → `~/Library/Application Support/Spacey/snapshots/`. Optional *Auto-save* toggle: every 30 s, on Space change, sleep and shutdown.
   Windows on all Spaces are found via the Accessibility API (plus the remote-token trick for windows on hidden Spaces); Space membership via read-only SkyLight calls.
 - **After login** (uptime < 15 min) it waits for apps to reopen their windows, then restores the latest snapshot taken *before* boot.
 - **Moving a window to another Space** without SIP changes: it holds the window's frame with a synthetic mouse-down and presses your "Move left/right a space" shortcut; the window travels along. You'll see Spaces flash for a few seconds. Details in [Moving windows between Spaces](#moving-windows-between-spaces).
@@ -20,7 +20,7 @@ Restores are planned, not done window by window (`Planner.swift`). Costs: a **Sp
 - **Settings:** *End on saved Spaces* (menu) can be turned off to skip the final switches. Turn on System Settings → Accessibility → Display → **Reduce motion** for faster Space animations.
 - After every action it replans from the live state (failed grabs, windows that moved, max 3 tries per window). Step/drag costs are learned from real restores.
 
-`SpaceKeeper plan` prints the plan for the current layout without moving anything.
+`Spacey plan` prints the plan for the current layout without moving anything.
 
 ## Performance
 Measured on macOS 26.7 (laptop + 1 external display, 2 + 3 Spaces), alternating between two saved layouts. Time from pressing Restore to done, 0 failures in every run:
@@ -35,7 +35,7 @@ Measured on macOS 26.7 (laptop + 1 external display, 2 + 3 Spaces), alternating 
 About 9× faster than the first version. The start countdown also went from 2 s to 0.5 s. What's left is mostly the 3–4 Space animations (Reduce motion shortens them).
 
 ## Moving windows between Spaces
-macOS has no public API for this. The private SkyLight calls only work from the Dock process, which requires disabling SIP (that's what yabai does). SpaceKeeper simulates what a person does instead: hold the window, switch Space, let go.
+macOS has no public API for this. The private SkyLight calls only work from the Dock process, which requires disabling SIP (that's what yabai does). Spacey simulates what a person does instead: hold the window, switch Space, let go.
 
 Tested on macOS 26.7. What matters:
 - **Grab point:** the empty frame area around the close/minimize/zoom buttons (between them, then above, left, below). This is window frame in every app, including Chrome, Spotify, Slack, WhatsApp and Electron apps. Points elsewhere in the title bar often land on tabs or buttons.
@@ -50,7 +50,7 @@ Tested on macOS 26.7. What matters:
 ## Requirements
 - System Settings → Keyboard → Keyboard Shortcuts → Mission Control: **Move left a space / Move right a space** enabled (default ⌃← / ⌃→).
 - System Settings → Desktop & Dock: "Automatically rearrange Spaces based on most recent use" **off**; "Displays have separate Spaces" on.
-- Accessibility permission for SpaceKeeper.
+- Accessibility permission for Spacey.
 
 ## Build / install
 ```sh
@@ -58,19 +58,19 @@ scripts/build-app.sh --install   # builds, copies to /Applications (or ~/Applica
 ```
 Then grant Accessibility and enable **Launch at login** from the menu.
 
-Ad-hoc signed builds lose the Accessibility grant on each rebuild. To avoid that, create a self-signed code-signing certificate named `SpaceKeeper Local` in Keychain Access (Certificate Assistant → Create a Certificate → type *Code Signing*); the build script uses it automatically.
+Ad-hoc signed builds lose the Accessibility grant on each rebuild. To avoid that, create a self-signed code-signing certificate named `Spacey Local` in Keychain Access (Certificate Assistant → Create a Certificate → type *Code Signing*); the build script uses it automatically.
 
 ## CLI (for debugging)
 ```sh
-.build/release/SpaceKeeper dump     # displays and Spaces
-.build/release/SpaceKeeper scan     # every window and its Space
-.build/release/SpaceKeeper save     # manual snapshot
-.build/release/SpaceKeeper plan     # dry run: print the move plan
-.build/release/SpaceKeeper restore  # restore latest snapshot
-.build/release/SpaceKeeper rescue   # pull off-screen windows back
-.build/release/SpaceKeeper xdisp <wid>  # move one window to the other display (AX or drag)
+.build/release/Spacey dump     # displays and Spaces
+.build/release/Spacey scan     # every window and its Space
+.build/release/Spacey save     # manual snapshot
+.build/release/Spacey plan     # dry run: print the move plan
+.build/release/Spacey restore  # restore latest snapshot
+.build/release/Spacey rescue   # pull off-screen windows back
+.build/release/Spacey xdisp <wid>  # move one window to the other display (AX or drag)
 ```
-Log: `~/Library/Logs/SpaceKeeper.log`.
+Log: `~/Library/Logs/Spacey.log`.
 
 ## Limits
 - Windows in fullscreen Spaces, minimized, or on "All Desktops" are skipped.

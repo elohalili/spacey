@@ -54,7 +54,7 @@ struct Snapshot: Codable {
 enum SnapshotStore {
     static let dir: URL = {
         let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("SpaceKeeper/snapshots")
+            .appendingPathComponent("Spacey/snapshots")
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d
     }()
