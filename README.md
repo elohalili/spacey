@@ -38,8 +38,8 @@ Menu bar app. Remembers which **display + Space + frame** every window lives on 
   Windows on all Spaces are found via the Accessibility API (plus the remote-token trick for windows on hidden Spaces); Space membership via read-only SkyLight calls.
 - **After login** (uptime < 15 min) it waits for apps to reopen their windows, then restores the latest snapshot taken *before* boot.
 - **Moving a window to another Space** without SIP changes: it holds the window's frame with a synthetic mouse-down and presses your "Move left/right a space" shortcut; the window travels along. Yes, Spaces will flash for a few seconds. Deal with it. Details in [Moving windows between Spaces](#moving-windows-between-spaces-aka-the-dark-magic).
-- **Other display:** the held window is dragged across to the target display, then carried to its Space. Moving it through Accessibility is unreliable, and Chrome ignores it anyway, because of course it does.
-- Windows are matched by app + title + size + position. Off-screen windows are always pulled back onto a screen.
+- **Other display:** first it just asks the app to move the window over through Accessibility (fast, works for most apps). Apps that refuse get the held window dragged across by hand, then carried to its Space.
+- Windows are matched by app + title + size + position. Off-screen windows are always pulled back onto a screen, including "ghost" windows whose frame sits on one display while macOS keeps them on a Space of the other (drawn nowhere, and clicks at their position hit some other window).
 
 ## Move planner (yes, it has a planner, we're fancy)
 Restores are planned, not done window by window (`Planner.swift`). Costs: a **Space step** (~0.55 s, the slow part), a **drag** between the two displays' visible Spaces (~0.5 s, no step), and a **carry** (hold a window while a display switches, so it rides along at the cost of a drag).
@@ -47,7 +47,7 @@ Restores are planned, not done window by window (`Planner.swift`). Costs: a **Sp
 - When a display switches to Space X, one window headed for X rides along.
 - Windows that must change Space on the *same* display are **parked** on the other display's visible Space and dragged back once their Space is shown.
 - Depth-first search over view sequences with branch-and-bound + memoization picks the cheapest plan (a few ms), ending on the Spaces you were viewing.
-- **Fast paths:** a cross-display move first tries AX repositioning (~0.1 s, works for Chrome, Teams, Docker…), and the result is remembered per app. The mouse is used only for apps that refuse it and for holding a window during a Space switch. The grab point that worked last time is reused per app without the test wiggle; a failed drop triggers re-learning. Space switches use ⌃1…⌃N "Switch to Desktop" jumps when enabled (one animation whatever the distance).
+- **Fast paths:** a cross-display move first tries AX repositioning (~0.1 s, works for Chrome, Teams, Docker…), and the result is remembered per app (it takes 2 misses in a row to give up on an app, so one hiccup doesn't stick). The mouse is used only for apps that refuse it and for holding a window during a Space switch. The grab point that worked last time is reused per app without the test wiggle; a failed drop triggers re-learning. Space switches use ⌃1…⌃N "Switch to Desktop" jumps when enabled (one animation whatever the distance).
 - **Settings:** *End on saved Spaces* (menu) can be turned off to skip the final switches. Turn on System Settings → Accessibility → Display → **Reduce motion** for faster Space animations.
 - After every action it replans from the live state (failed grabs, windows that moved, max 3 tries per window). Step/drag costs are learned from real restores.
 
@@ -81,7 +81,7 @@ Tested on macOS 26.7. What matters:
 ## Requirements (read them, or don't come crying)
 - System Settings → Keyboard → Keyboard Shortcuts → Mission Control: **Move left a space / Move right a space** enabled (default ⌃← / ⌃→).
 - System Settings → Desktop & Dock: "Automatically rearrange Spaces based on most recent use" **off** (seriously, who turned that on by default?); "Displays have separate Spaces" on.
-- Accessibility permission for Spacey.
+- Accessibility permission for Spacey. Without it, restores refuse to run (otherwise every move fails and Spacey would learn garbage about your apps).
 
 ## How to install?
 Ask your AI instead of wasting your time.
@@ -101,7 +101,8 @@ Ad-hoc signed builds lose the Accessibility grant on every rebuild (thanks again
 .build/release/Spacey save     # manual snapshot
 .build/release/Spacey plan     # dry run: print the move plan
 .build/release/Spacey restore  # restore latest snapshot
-.build/release/Spacey rescue   # pull off-screen windows back
+.build/release/Spacey rescue   # pull off-screen and ghost windows back
+.build/release/Spacey grabinfo [wid…]  # read-only: what sits under each grab point (no clicks)
 .build/release/Spacey xdisp <wid>  # move one window to the other display (AX or drag)
 .build/release/Spacey demo     # play the working/done animations and sounds (moves nothing)
 ```
