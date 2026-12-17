@@ -116,10 +116,12 @@ enum Geometry {
         return out
     }
 
-    /// True when the title bar strip is reachable on some display.
-    static func titleBarVisible(_ r: CGRect) -> Bool {
+    /// True when the title bar strip is reachable on `display`, or on any display if nil.
+    /// Pass the display that owns the window's Space: a window can sit, by its frame, on another
+    /// display than its Space's. It is then drawn nowhere, and clicks at its frame hit other windows.
+    static func titleBarVisible(_ r: CGRect, on display: CGDirectDisplayID? = nil) -> Bool {
         let bar = CGRect(x: r.minX, y: r.minY, width: r.width, height: 30)
-        return Spaces.activeDisplayIDs().contains {
+        return (display.map { [$0] } ?? Spaces.activeDisplayIDs()).contains {
             let i = visibleFrame(of: $0).intersection(bar)
             return !i.isNull && i.width >= 100 && i.height >= 20
         }

@@ -249,6 +249,27 @@ final class Restorer {
         }
     }
 
+    /// Read-only: what sits under each grab candidate of `w` (no clicks). For the `grabinfo` command.
+    func describeGrab(_ w: LiveWindow) -> String {
+        let d = w.spaceIDs.count == 1 ? w.spaceIDs.first.flatMap { displayOf(space: $0) } : nil
+        var lines = ["\(w.appName) wid=\(w.wid) frame=\(w.frame) space-display=\(d.map { $0.isBuiltin ? "built-in" : "external" } ?? "?")"
+                     + " titleBarOnItsDisplay=\(Geometry.titleBarVisible(w.frame, on: d?.id))"
+                     + " remembered=\(AppMemory.grabIndex(w.bundleID).map(String.init) ?? "-") needsFocus=\(AppMemory.needsFocus(w.bundleID))"]
+        let sys = AXUIElementCreateSystemWide()
+        for (i, p) in grabCandidates(w, frame: AX.frame(w.element) ?? w.frame).enumerated() {
+            var el: AXUIElement?
+            AXUIElementCopyElementAtPosition(sys, Float(p.x), Float(p.y), &el)
+            let role = el.flatMap { AX.attr($0, kAXRoleAttribute) as String? } ?? "none"
+            let owner: AXUIElement? = el.flatMap { role == kAXWindowRole ? $0 : AX.attr($0, kAXWindowAttribute) }
+            var pid: pid_t = 0
+            if let el { AXUIElementGetPid(el, &pid) }
+            let app = NSRunningApplication(processIdentifier: pid)?.localizedName ?? "?"
+            let wid = owner.flatMap { AX.windowID($0) }
+            lines.append("  [\(i)] \(p): \(role) in \(app) window \(wid.map(String.init) ?? "?")\(wid == w.wid ? "" : "  <- NOT this window")")
+        }
+        return lines.joined(separator: "\n")
+    }
+
     /// Presses the title bar and verifies with a short drag that the window follows.
     /// Returns the point now held down, or nil (button released) if no candidate worked.
     /// Result of pressing on a window: where the button is held, and whether it was verified.
@@ -291,6 +312,7 @@ final class Restorer {
             }
             Input.mouse(.leftMouseUp, at: CGPoint(x: p.x + 30, y: p.y), window: w.wid)
             pause(150_000)
+            Log.info("    grab \(w.appName) candidate \(n) at \(p): moved \(moved), frame now \(WS.bounds(w.wid).map { "\($0)" } ?? "?")")
             if abs(moved) > 1 { AX.setPosition(w.element, frame.origin); pause(100_000) }
         }
         return nil
@@ -365,8 +387,9 @@ final class Restorer {
             frame = AX.frame(w.element) ?? frame
         }
 
-        // Make sure its title bar is reachable on its own display.
-        if !Geometry.titleBarVisible(frame) {
+        // Make sure its title bar is reachable on the display that shows its Space.
+        if !Geometry.titleBarVisible(frame, on: source.id) {
+            Log.info("    \(w.appName): title bar not on its Space's display, pulling it back")
             frame = Geometry.clamp(frame, into: Geometry.visibleFrame(of: source.id))
             AX.setFrame(w.element, frame)
             pause(200_000)
@@ -664,9 +687,10 @@ final class Restorer {
     func rescueOffscreen() -> Int {
         var n = 0
         let main = Geometry.visibleFrame(of: CGMainDisplayID())
-        for w in scanner.scan() where !Geometry.titleBarVisible(w.frame) {
-            // Prefer the display that holds the window's Space.
-            let d = w.spaceIDs.first.flatMap { displayOf(space: $0) }
+        for w in scanner.scan() {
+            // Prefer the display that holds the window's Space: the window is only drawn there.
+            let d = w.spaceIDs.count == 1 ? w.spaceIDs.first.flatMap { displayOf(space: $0) } : nil
+            guard !Geometry.titleBarVisible(w.frame, on: d?.id) else { continue }
             let area = d.map { Geometry.visibleFrame(of: $0.id) } ?? main
             var f = Geometry.clamp(w.frame, into: area)
             f.origin.x = area.midX - f.width / 2

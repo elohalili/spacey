@@ -57,6 +57,12 @@ if let cmd = args.first {
                      "\(ok)", "\(now == [Spaces.currentSpace(of: dst)])", Date().timeIntervalSince(t0),
                      "\(AppMemory.axMove(w.bundleID).map { "\($0)" } ?? "?")"))
         exit(0)
+    case "grabinfo":
+        // grabinfo [wid…]: read-only, shows what is under each grab point (no clicks)
+        let wids = Set(args.dropFirst().compactMap { UInt32($0) })
+        let r = Restorer(scanner: scanner)
+        for w in scanner.scan() where wids.isEmpty || wids.contains(w.wid) { print(r.describeGrab(w)) }
+        exit(0)
     case "rescue":
         print("rescued \(Restorer(scanner: scanner).rescueOffscreen())")
         exit(0)
